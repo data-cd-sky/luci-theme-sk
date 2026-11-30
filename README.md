@@ -6,6 +6,8 @@ name **OpenWrt**, includes no logo, and supports light and dark color modes.
 This is an independent community project. It is not an official OpenWrt theme
 or an official OpenWrt package repository.
 
+Current release: `v1.0.1` / APK `1.0.1-r1`.
+
 ![Light overview](screenshots/overview-light.png)
 ![Dark overview](screenshots/overview-dark.png)
 ![Mobile overview](screenshots/overview-mobile.png)
@@ -124,6 +126,18 @@ The initial color mode follows `prefers-color-scheme`. The header button saves
 the browser-local preference under `sk-theme-mode`. The theme adds no backend
 service, menu entry, RPC permission, settings page, external web asset, logo,
 icon, or font.
+
+## Changelog
+
+### v1.0.1
+
+- Improved dark-mode contrast for buttons, interface headers, zone badges, and
+  LuCI semantic colors.
+- Prevented the hostname from being shown twice when it is `OpenWrt`.
+- Improved long-value wrapping on mobile layouts.
+- Prevented inactive realtime tab panels from shifting the page layout.
+
+See [CHANGELOG.md](CHANGELOG.md) for the full release history.
 
 ## Source tree
 
