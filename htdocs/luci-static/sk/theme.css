@@ -17,6 +17,8 @@
 	--warning-soft: #fff3d8;
 	--success: #18864b;
 	--success-soft: #e5f6ec;
+	--on-brand: #ffffff;
+	--on-danger: #ffffff;
 	--shadow: 0 10px 30px rgba(24, 42, 70, .07);
 	--nav-width: 248px;
 	--radius: 16px;
@@ -29,6 +31,15 @@
 	--danger-color: var(--danger);
 	--warning-color: var(--warning);
 	--success-color: var(--success);
+	--background-color-high: var(--surface);
+	--background-color-medium: var(--surface-2);
+	--background-color-low: var(--surface-3);
+	--border-color: var(--line);
+	--border-color-high: color-mix(in srgb, var(--line) 70%, var(--ink));
+	--text-color-high: var(--ink);
+	--text-color-medium: var(--muted);
+	--text-color-low: var(--faint);
+	--primary-color-high: var(--brand);
 }
 
 :root[data-theme="dark"] {
@@ -50,6 +61,8 @@
 	--warning-soft: #372c17;
 	--success: #55c985;
 	--success-soft: #173426;
+	--on-brand: #08131f;
+	--on-danger: #2a0b0b;
 	--shadow: 0 12px 32px rgba(0, 0, 0, .22);
 }
 
@@ -124,8 +137,14 @@ tr:hover > td { background: color-mix(in srgb, var(--brand-soft) 40%, transparen
 
 button, .btn, .cbi-button { min-height: 36px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); box-shadow: none; font-weight: 650; }
 button:hover, .btn:hover, .cbi-button:hover { background: var(--surface-2); border-color: color-mix(in srgb, var(--brand) 48%, var(--line)); box-shadow: none; }
-.cbi-button-apply, .cbi-button-positive, button.important { background: var(--brand); border-color: var(--brand); color: #fff; }
-.cbi-button-negative, .cbi-button-remove { background: var(--danger); border-color: var(--danger); color: #fff; }
+.cbi-button-apply, .cbi-button-positive, button.important { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.cbi-button-negative, .cbi-button-remove { background: var(--danger); border-color: var(--danger); color: var(--on-danger); }
+input:not([type]) + .btn, input:not([type]) + button,
+input[type="text"] + .btn, input[type="text"] + button,
+input[type="password"] + .btn, input[type="password"] + button,
+select + .btn, select + button { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+:root[data-theme="dark"] .ifacebox-head { color: var(--on-brand); }
+:root[data-theme="dark"] .zonebadge:not(.zonebadge-empty) > strong { color: #10201a; }
 button[disabled], .btn[disabled], .cbi-button[disabled] { opacity: .55; }
 
 input:not([type]), input[type="text"], input[type="password"], input[type="number"], input[type="search"], input[type="date"], input[type="time"], select, textarea, .cbi-dropdown:not(.btn):not(.cbi-button) { min-height: 38px; padding: 7px 10px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 9px; box-shadow: none; }
@@ -177,6 +196,7 @@ input[type="checkbox"], input[type="radio"] { --bd-color: var(--muted); --fg-col
 	.cbi-tabmenu > li { scroll-snap-align: nearest; } .cbi-tabmenu > li > a { min-height: 36px; padding: 7px 9px; }
 	table, .table { max-width: 100%; min-width: 0; }
 	.table { overflow: visible; }
+	th, td, .th, .td { min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
 	td[data-title]::after { background: linear-gradient(90deg, transparent, var(--surface) 90%); }
 	#modal_overlay > .modal { width: calc(100% - 20px); margin: 70px 10px 20px; padding: 15px; }
 }

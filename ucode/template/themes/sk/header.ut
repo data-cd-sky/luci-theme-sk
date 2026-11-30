@@ -8,6 +8,7 @@
 	import { getuid, getspnam } from 'luci.core';
 
 	const boardinfo = ubus.call('system', 'board');
+	const hostname = boardinfo.hostname ?? '?';
 
 	http.prepare_content('text/html; charset=UTF-8');
 -%}
@@ -27,7 +28,7 @@
 {% endif %}
 <script src="{{ dispatcher.build_url('admin/translations', dispatcher.lang) }}"></script>
 <script src="{{ resource }}/cbi.js"></script>
-<title>{{ striptags(`${boardinfo.hostname ?? '?'}${dispatched?.title ? ` | ${_(dispatched.title)}` : ''}`) }}</title>
+<title>{{ striptags(`${hostname}${dispatched?.title ? ` | ${_(dispatched.title)}` : ''}`) }}</title>
 {% if (css): %}
 <style title="text/css">{{ css }}</style>
 {% endif %}
@@ -43,7 +44,9 @@
 	<h2 class="navigation"><a id="navigation" name="navigation">{{ _('Navigation') }}</a></h2>
 
 	<span class="theme-name">OpenWrt</span>
-	<span class="hostname"><a href="/">{{ striptags(boardinfo.hostname ?? '?') }}</a></span>
+	{% if (hostname !== 'OpenWrt'): %}
+	<span class="hostname"><a href="/">{{ striptags(hostname) }}</a></span>
+	{% endif %}
 	<span class="distversion">{{ version.distversion }} {{ version.distrevision }}</span>
 	<span id="indicators"></span>
 </div>
