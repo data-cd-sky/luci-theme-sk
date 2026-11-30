@@ -7,6 +7,9 @@
 
 return baseclass.extend({
 	__init__() {
+		if (document.querySelector('input[name="luci_password"]'))
+			return;
+
 		ui.menu.load().then((tree) => this.render(tree));
 	},
 
@@ -26,8 +29,26 @@ return baseclass.extend({
 				this.renderTabMenu(node, url);
 		}
 
-		document.querySelector('#menubar > .navigation')
-			.addEventListener('click', ui.createHandlerFn(this, 'handleSidebarToggle'));
+		const navigation = document.querySelector('#menubar > .navigation');
+		navigation.setAttribute('role', 'button');
+		navigation.setAttribute('tabindex', '0');
+		navigation.setAttribute('aria-controls', 'mainmenu');
+		navigation.setAttribute('aria-expanded', 'false');
+		navigation.addEventListener('click', ui.createHandlerFn(this, 'handleSidebarToggle'));
+		navigation.addEventListener('keydown', (ev) => {
+			if (ev.key === 'Enter' || ev.key === ' ') {
+				ev.preventDefault();
+				this.handleSidebarToggle(ev);
+			}
+		});
+
+		const backdrop = E('div', { 'class': 'sidebar-backdrop', 'aria-hidden': 'true' });
+		document.body.appendChild(backdrop);
+		backdrop.addEventListener('click', () => this.closeSidebar());
+		document.addEventListener('keydown', (ev) => {
+			if (ev.key === 'Escape')
+				this.closeSidebar();
+		});
 	},
 
 	handleMenuExpand(ev) {
@@ -137,23 +158,36 @@ return baseclass.extend({
 		container.appendChild(ul);
 		container.style.display = '';
 
+		const activeTab = ul.querySelector('.cbi-tab > a');
+		if (activeTab)
+			requestAnimationFrame(() => activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
+
 		if (activeNode)
 			container.appendChild(this.renderTabMenu(activeNode, url + '/' + activeNode.name, l));
 
 		return ul;
 	},
 
+	closeSidebar() {
+		const btn = document.querySelector('#menubar > .navigation');
+		const bar = document.querySelector('#mainmenu');
+		const backdrop = document.querySelector('.sidebar-backdrop');
+
+		btn.classList.remove('active');
+		btn.setAttribute('aria-expanded', 'false');
+		bar.classList.remove('active');
+		backdrop?.classList.remove('active');
+	},
+
 	handleSidebarToggle(ev) {
 		const btn = ev.currentTarget;
 		const bar = document.querySelector('#mainmenu');
+		const backdrop = document.querySelector('.sidebar-backdrop');
+		const opening = !btn.classList.contains('active');
 
-		if (btn.classList.contains('active')) {
-			btn.classList.remove('active');
-			bar.classList.remove('active');
-		}
-		else {
-			btn.classList.add('active');
-			bar.classList.add('active');
-		}
+		btn.classList.toggle('active', opening);
+		btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+		bar.classList.toggle('active', opening);
+		backdrop?.classList.toggle('active', opening);
 	}
 });
