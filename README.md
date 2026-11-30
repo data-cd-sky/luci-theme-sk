@@ -6,7 +6,7 @@ name **OpenWrt**, includes no logo, and supports light and dark color modes.
 This is an independent community project. It is not an official OpenWrt theme
 or an official OpenWrt package repository.
 
-Current release: `v1.0.1` / APK `1.0.1-r1`.
+Current release: `v1.0.2` / APK `1.0.2-r1`.
 
 ![Light overview](screenshots/overview-light.png)
 ![Dark overview](screenshots/overview-dark.png)
@@ -125,9 +125,16 @@ rm -rf /tmp/luci-modulecache/
 The initial color mode follows `prefers-color-scheme`. The header button saves
 the browser-local preference under `sk-theme-mode`. The theme adds no backend
 service, menu entry, RPC permission, settings page, external web asset, logo,
-icon, or font.
+or font; it ships only a local ICO favicon.
 
 ## Changelog
+
+### v1.0.2
+
+- Added the centered ring browser favicon in the page header and at
+  `/favicon.ico`.
+- Normalized the favicon container and added 16, 32, and 48 pixel sizes.
+- Versioned the favicon URL to refresh browser caches after an upgrade.
 
 ### v1.0.1
 
@@ -142,8 +149,9 @@ See [CHANGELOG.md](CHANGELOG.md) for the full release history.
 ## Source tree
 
 ```text
+htdocs/favicon.ico
 htdocs/luci-static/resources/menu-sk.js
-htdocs/luci-static/sk/{cascade.css,theme.css}
+htdocs/luci-static/sk/{cascade.css,theme.css,favicon-ring.ico}
 root/etc/uci-defaults/30_luci-theme-sk
 ucode/template/themes/sk/{header.ut,footer.ut}
 ```

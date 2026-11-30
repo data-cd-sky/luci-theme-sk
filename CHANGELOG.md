@@ -2,6 +2,14 @@
 
 All notable changes to `luci-theme-sk` are documented here.
 
+## v1.0.2 - 2026-12-01
+
+- Added the centered ring browser favicon in the page header and at
+  `/favicon.ico`.
+- Normalized the favicon to a valid ICO container and added 16, 32, and 48
+  pixel sizes for crisp browser tabs.
+- Versioned the favicon URL so browsers refresh it after an upgrade.
+
 ## v1.0.1 - 2026-11-30
 
 - Improved dark-mode contrast for primary and destructive buttons, interface
