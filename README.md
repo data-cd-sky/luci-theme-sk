@@ -46,8 +46,8 @@ wget -O /tmp/luci-theme-sk-repository-v1.pem \
 echo '1b15e2f7bd329cbe1b1a6a06241d61c49cb185bfe35bad47beff4b291c499244  /tmp/luci-theme-sk-repository-v1.pem' | sha256sum -c -
 cp /tmp/luci-theme-sk-repository-v1.pem /etc/apk/keys/luci-theme-sk-repository-v1.pem
 chmod 0644 /etc/apk/keys/luci-theme-sk-repository-v1.pem
-echo 'https://data-cd-sky.github.io/luci-theme-sk/openwrt-25.12/noarch/packages.adb' >> /etc/apk/repositories.d/customfeeds.list
-apk update
+echo 'ndx https://data-cd-sky.github.io/luci-theme-sk/openwrt-25.12/noarch/packages.adb' >> /etc/apk/repositories.d/customfeeds.list
+apk --force-refresh update
 apk add luci-theme-sk
 rm -f /tmp/luci-indexcache.*
 rm -rf /tmp/luci-modulecache/
@@ -56,17 +56,20 @@ rm -rf /tmp/luci-modulecache/
 
 No `--allow-untrusted` flag is needed or recommended.
 
-## Verify and install one release APK
+## Verify one release APK
 
-Download both the APK and `SHA256SUMS` from the same GitHub Release, then run:
+Download the APK and `SHA256SUMS` from the same GitHub Release, then verify
+the download:
 
 ```sh
 sha256sum -c SHA256SUMS --ignore-missing
-apk add ./luci-theme-sk-1.0.0-r1.apk
 ```
 
-The second command still requires the repository public key to be installed in
-`/etc/apk/keys`; it does not disable signature verification.
+The SHA-256 checksum verifies the individual download. Trust for installation
+comes from the signed `packages.adb` repository index, which records the APK's
+SHA-256 integrity hash. Install through the repository with `apk add
+luci-theme-sk`; OpenWrt 25.12 does not require or normally emit a separate
+signature on each APK file.
 
 ## Roll back completely
 
@@ -76,7 +79,7 @@ theme as fallbacks.
 
 ```sh
 apk del luci-theme-sk
-sed -i '\|https://data-cd-sky.github.io/luci-theme-sk/openwrt-25.12/noarch/packages.adb|d' /etc/apk/repositories.d/customfeeds.list
+sed -i '\|ndx https://data-cd-sky.github.io/luci-theme-sk/openwrt-25.12/noarch/packages.adb|d' /etc/apk/repositories.d/customfeeds.list
 rm -f /etc/apk/keys/luci-theme-sk-repository-v1.pem
 apk update
 rm -f /tmp/luci-indexcache.*
