@@ -10,6 +10,7 @@ LUCI_DESCRIPTION:=A clean, responsive light and dark LuCI theme displayed as Ope
 LUCI_DEPENDS:=+luci-base
 LUCI_PKGARCH:=all
 LUCI_MINIFY_CSS:=0
+LUCI_MINIFY_JS:=0
 
 PKG_LICENSE:=Apache-2.0
 PKG_LICENSE_FILES:=LICENSE
