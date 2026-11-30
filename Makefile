@@ -3,6 +3,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-theme-sk
+PKG_VERSION:=1.0.0
 PKG_RELEASE:=1
 
 LUCI_TITLE:=OpenWrt LuCI theme
@@ -11,6 +12,8 @@ LUCI_DEPENDS:=+luci-base
 LUCI_PKGARCH:=all
 LUCI_MINIFY_CSS:=0
 LUCI_MINIFY_JS:=0
+LUCI_URL:=https://github.com/data-cd-sky/luci-theme-sk
+LUCI_MAINTAINER:=data-cd-sky
 
 PKG_LICENSE:=Apache-2.0
 PKG_LICENSE_FILES:=LICENSE
