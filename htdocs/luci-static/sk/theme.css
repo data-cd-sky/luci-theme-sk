@@ -124,6 +124,7 @@ p { margin-bottom: .75rem; }
 .cbi-map, .cbi-section, .panel, .network-status-table { border-radius: var(--radius); }
 .cbi-section { margin: 0 0 16px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
 .cbi-section .cbi-section { padding: 14px; background: var(--surface-2); box-shadow: none; }
+.cbi-section[data-tab-title]:not([data-tab-active="true"]) { height: 0; margin-block: 0; padding-block: 0; border-block-width: 0; }
 
 .cbi-tabmenu { display: flex; gap: 5px; margin: 0 0 18px; padding: 4px; overflow-x: auto; background: var(--surface-3); border: 1px solid var(--line); border-radius: 12px; }
 .cbi-tabmenu > li { flex: 0 0 auto; }
