@@ -1,0 +1,13 @@
+# Attribution
+
+This theme is licensed under the Apache License, Version 2.0.
+
+The LuCI page structure, menu module, compatibility styles, and templates are
+derived from the OpenWrt LuCI `luci-theme-openwrt-2020` theme at commit
+`75a306df84a020c57a631ef5b4c02ace56d93387`.
+
+Copyright 2020 Jo-Philipp Wich <jo@mein.io>
+Copyright the OpenWrt LuCI contributors
+
+The derived files have been modified for this theme's visual design, dark mode,
+responsive behavior, asset-free branding, and unique internal identifiers.

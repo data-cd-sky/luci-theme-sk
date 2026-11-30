@@ -1,0 +1,11 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+
+if [ "$PKG_UPGRADE" != 1 ]; then
+	uci get luci.themes.sk >/dev/null 2>&1 || \
+		uci set luci.themes.sk=/luci-static/sk
+	uci set luci.main.mediaurlbase=/luci-static/sk
+	uci commit luci
+fi
+
+exit 0
